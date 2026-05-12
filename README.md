@@ -1,18 +1,32 @@
-# Ember Themes — Home Assistant
+<div align="center">
 
-Dark/light Home Assistant themes built around a warm amber accent. Three styles,
-each with **auto light + dark modes** (follows your HA / OS dark-mode setting)
-**and 5 extra accent colours** — plus an optional package to change colours live
-from the UI.
+# Ember — Home Assistant Themes
+
+Dark / light Home Assistant themes built around a warm amber accent.
+Three styles, auto light + dark modes, five accent colours, glass & photo
+backgrounds, and an optional in-UI colour customizer.
+
+[![hacs][hacs-badge]][hacs-url]
+[![validate][validate-badge]][validate-url]
+[![release][release-badge]][release-url]
+[![license][license-badge]](LICENSE)
+
+<img src="docs/hero.svg" alt="Ember theme preview" width="900">
+
+</div>
+
+---
+
+## Themes
 
 | Style | Vibe |
 |---|---|
-| **Ember** | Flat & minimal — hairline borders, no shadows, 14px corners |
-| **Ember Glass** | Soft depth — gentle shadows, subtly raised cards, 18px corners |
+| **Ember** | Flat & minimal — hairline borders, no shadows, 14 px corners |
+| **Ember Glass** | Soft depth — gentle shadows, subtly raised cards, 18 px corners |
 | **Midnight Amber** | High contrast — pure-black dark mode, brighter accent, bold edges |
 | **Ember Photo** | Your own wallpaper behind translucent "glass" cards (`Ember Photo` / `Ember Photo Light`) |
 
-Each of the first three styles ships these selectable themes (Profile → Theme):
+The first three styles each ship six selectable themes (Profile → Theme):
 
 ```
 Ember            Ember Glass            Midnight Amber
@@ -23,84 +37,105 @@ Ember - Green    Ember Glass - Green    Midnight - Green
 Ember - Red      Ember Glass - Red      Midnight - Red
 ```
 
-Leave your profile's light/dark toggle on **Auto** for automatic mode switching.
+Each has `dark` and `light` variants — leave your profile's theme mode on
+**Auto** to switch with your system / HA dark mode.
 
-### Backgrounds
+## Preview
 
-- All themes draw a **faint accent "sunrise" gradient** behind the cards
-  (`lovelace-background`) — subtle, no setup.
-- **`Ember Photo` / `Ember Photo Light`** — put an image at
-  `<config>/www/backgrounds/ember.jpg` and select the theme; cards become
-  translucent (and frosted, if you have [card-mod](https://github.com/thomasloven/lovelace-card-mod))
-  so the photo shows through. See [`themes/ember-photo/ember-photo.yaml`](themes/ember-photo/ember-photo.yaml)
-  to change the path or transparency.
-- To set a background yourself in any theme, add e.g.
-  `lovelace-background: "center / cover no-repeat fixed url('/local/wall.jpg')"`.
-- Or change it live from the UI — see the live customiser below.
+- **Quick look:** [`docs/hero.svg`](docs/hero.svg) (above).
+- **Interactive:** open [`preview/index.html`](preview/index.html) in a browser —
+  a mock dashboard for all three styles in light and dark, with an accent-colour
+  switcher.
 
-## 👀 Preview
+## Installation
 
-Open [`preview/index.html`](preview/index.html) in a browser — it renders a mock
-HA dashboard for all three styles in light and dark, with an accent-colour
-switcher.
+### HACS (custom repository)
 
-## Install via HACS (custom repository — not in the default store)
+This theme isn't in the default HACS store yet — add it as a custom repository:
 
-1. **HACS → ⋮ → Custom repositories**
-2. Repository: `https://github.com/Thoky81/ha-themes` · Type: **Theme**
-3. **Add**, then find **Ember Themes** in HACS → **Download**
-4. Ensure `configuration.yaml` loads the themes folder:
+1. **HACS → ⋮ (top-right) → Custom repositories**
+2. Repository: `https://github.com/Thoky81/ha-themes` · Type: **Theme** → **Add**
+3. Open the new **Ember** entry in HACS → **Download**
+4. Make sure your `configuration.yaml` loads the themes folder:
    ```yaml
    frontend:
      themes: !include_dir_merge_named themes
    ```
-5. **Developer Tools → YAML → Reload Themes** (or restart HA)
-6. **Profile → Theme** → pick any of the themes above
+5. Reload themes — **Developer Tools → Actions**, run `frontend.reload_themes`
+   (or simply **restart Home Assistant**)
+6. **Profile → Theme** → pick any Ember theme
 
-## Manual install
+### Manual
 
-Copy the folder(s) you want from [`themes/`](themes/) into your
-`<config>/themes/` directory, add the `frontend:` block above, reload themes,
-select in your profile.
+Copy the folder(s) you want from [`themes/`](themes/) into `<config>/themes/`,
+add the `frontend:` block above, reload themes, and select the theme in your
+profile.
 
-## Make it user-modifiable
+## Backgrounds
 
-Three levels, pick what suits you:
+- Every theme draws a faint accent **"sunrise" gradient** behind the cards
+  (`lovelace-background`) — subtle, nothing to set up.
+- **`Ember Photo` / `Ember Photo Light`** — put an image at
+  `<config>/www/backgrounds/ember.jpg` (served as `/local/backgrounds/ember.jpg`)
+  and pick the theme; cards become translucent — and frosted, if you have
+  [card-mod] — so the photo shows through. Edit the path / transparency at the
+  top of [`themes/ember-photo/ember-photo.yaml`](themes/ember-photo/ember-photo.yaml).
+- To set your own background in any theme, add e.g.
+  `lovelace-background: "center / cover no-repeat fixed url('/local/wall.jpg')"`.
+- Or change it live from the UI — see the customizer below.
 
-1. **Accent variants (built in)** — just switch theme in your profile, no setup.
-2. **Edit a few lines** — every colour is a `--ember-*` variable at the top of
-   each YAML file (and per `modes:` block). Change `ember-accent` /
-   `ember-accent-strong` to re-tint, or `ember-bg` / `ember-surface` for
-   contrast, then reload themes.
-3. **Live, from the UI** — see [`extras/live-customizer/`](extras/live-customizer/):
-   an optional package (needs [browser_mod](https://github.com/thomasloven/hass-browser_mod))
-   that adds colour-picker helpers + a dashboard card so you can re-tint the
-   whole UI on the fly.
+## Customising
 
-Card-level tweaks (per-card CSS): install
-[card-mod](https://github.com/thomasloven/lovelace-card-mod) — each theme sets
-`card-mod-theme` so theme-scoped card-mod styles apply automatically.
+| Level | What you do | Needs |
+|---|---|---|
+| **Switch variant** | Pick `Ember - Teal`, `Midnight - Blue`, … in your profile | nothing |
+| **Edit a few lines** | Change `ember-accent` / `ember-accent-strong` (re-tint) or `ember-bg` / `ember-surface` (contrast) at the top of any theme file, reload themes | nothing |
+| **Live, from the UI** | Use the package in [`extras/live-customizer/`](extras/live-customizer/) — colour-picker helpers + a dashboard card that re-tint the whole UI on the fly | [browser_mod] |
+| **Per-card CSS** | Use theme-scoped [card-mod] styles (every theme sets `card-mod-theme`) | [card-mod] |
 
-## Repo layout
+## Repository layout
 
 ```
 themes/
-  ember/ember.yaml                     # Ember + 5 accent variants
-  ember-glass/ember-glass.yaml         # Ember Glass + 5 accent variants
-  midnight-amber/midnight-amber.yaml   # Midnight Amber + 5 accent variants
+  ember/ember.yaml                     # Ember            + 5 accent variants
+  ember-glass/ember-glass.yaml         # Ember Glass      + 5 accent variants
+  midnight-amber/midnight-amber.yaml   # Midnight Amber   + 5 accent variants
   ember-photo/ember-photo.yaml         # Ember Photo + Ember Photo Light (wallpaper)
 extras/
-  live-customizer/                     # optional in-UI colour customiser
+  live-customizer/                     # optional in-UI colour customizer
     packages/ember_live_theme.yaml
     dashboard-card.yaml
     README.md
-preview/index.html
+docs/hero.svg                          # preview image used above
+preview/index.html                     # interactive preview
 hacs.json
 ```
 
 ## Notes
 
-- The theme YAML uses YAML anchors/merge keys (`<<: *anchor`) so the variants
-  share one block — HA's YAML loader supports this.
-- `graph-fill-color` uses CSS `color-mix()` (supported by the Chromium-based HA
-  frontend / modern browsers).
+- Theme files use YAML anchors / merge keys (`<<: *anchor`) so the accent
+  variants share one block — HA's YAML loader supports this.
+- `graph-fill-color` and the background gradients use CSS `color-mix()`
+  (supported by the Chromium-based HA frontend and current browsers).
+- `extras/` is **not** copied by HACS (it ships only `themes/`) — copy the
+  live-customizer package manually; see its [README](extras/live-customizer/README.md).
+
+## Contributing
+
+Issues and PRs welcome — colour tweaks, new accent variants, additional styles.
+Keep the `--ember-*` variable structure and the `dark`/`light` mode split so
+things stay consistent.
+
+## License
+
+[MIT](LICENSE) © Thoky81
+
+[hacs-badge]: https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=flat-square
+[hacs-url]: https://hacs.xyz/
+[validate-badge]: https://img.shields.io/github/actions/workflow/status/Thoky81/ha-themes/validate.yml?branch=main&label=validate&style=flat-square
+[validate-url]: https://github.com/Thoky81/ha-themes/actions/workflows/validate.yml
+[release-badge]: https://img.shields.io/github/v/release/Thoky81/ha-themes?style=flat-square
+[release-url]: https://github.com/Thoky81/ha-themes/releases
+[license-badge]: https://img.shields.io/github/license/Thoky81/ha-themes?style=flat-square
+[card-mod]: https://github.com/thomasloven/lovelace-card-mod
+[browser_mod]: https://github.com/thomasloven/hass-browser_mod
