@@ -1,0 +1,212 @@
+# Ember — flat & minimal dark/light Home Assistant theme + accent variants.
+# Hairline borders, no shadows, 14px corners. Auto-switches with HA dark mode.
+#
+# Selectable themes (Profile → Theme):
+#   Ember            amber  (default)
+#   Ember - Teal     teal/cyan
+#   Ember - Blue     blue
+#   Ember - Purple   violet
+#   Ember - Green    green
+#   Ember - Red      red
+#
+# To tweak by hand: change `ember-accent` / `ember-accent-strong` on a theme,
+# or edit the palette vars inside the `modes:` blocks of the &ember_base anchor.
+
+Ember:
+  ember-accent:        "#ffb74d"
+  ember-accent-strong: "#ff9800"
+  <<: &ember_base
+
+    # ----- Cards ----------------------------------------------------------
+    ha-card-border-radius:  "14px"
+    ha-card-border-width:   "1px"
+    ha-card-box-shadow:     "none"
+    card-mod-theme:         "Ember"
+
+    # ----- Accent mappings (resolve per-variant via --ember-accent) -------
+    primary-color:                "var(--ember-accent)"
+    accent-color:                 "var(--ember-accent-strong)"
+    dark-primary-color:           "var(--ember-accent-strong)"
+    light-primary-color:          "var(--ember-accent)"
+    switch-checked-button-color:   "var(--ember-accent)"
+    switch-checked-track-color:    "var(--ember-accent-strong)"
+    paper-toggle-button-checked-button-color: "var(--ember-accent)"
+    paper-toggle-button-checked-bar-color:    "var(--ember-accent-strong)"
+    paper-slider-active-color:    "var(--ember-accent)"
+    paper-slider-knob-color:      "var(--ember-accent)"
+    paper-slider-pin-color:       "var(--ember-accent)"
+    paper-item-icon-active-color: "var(--ember-accent)"
+    state-icon-active-color:      "var(--ember-accent)"
+    state-light-on-color:         "var(--ember-accent)"
+    state-climate-heat-color:     "var(--ember-accent-strong)"
+    sidebar-selected-icon-color:  "var(--ember-accent)"
+    sidebar-selected-text-color:  "var(--ember-accent)"
+    mdc-theme-primary:            "var(--ember-accent)"
+    mdc-theme-secondary:          "var(--ember-accent-strong)"
+    app-header-edit-background:   "var(--ember-accent-strong)"
+
+    # ----- Feedback colors ------------------------------------------------
+    error-color:    "#ef5350"
+    warning-color:  "var(--ember-accent-strong)"
+    success-color:  "#66bb6a"
+    info-color:     "#5fb0c9"
+    graph-stroke-color: "var(--ember-accent)"
+    graph-fill-color:   "color-mix(in srgb, var(--ember-accent) 14%, transparent)"
+
+    modes:
+      # ==================================================================
+      dark:
+        ember-bg:        "#0e0e10"
+        ember-surface:   "#17171a"
+        ember-surface-2: "#1f1f23"
+        ember-border:    "#2a2a2f"
+        ember-text:      "#e8e8ea"
+        ember-text-dim:  "#9a9aa0"
+
+        primary-background-color:    "var(--ember-bg)"
+        secondary-background-color:  "var(--ember-surface-2)"
+        card-background-color:       "var(--ember-surface)"
+        ha-card-background:          "var(--ember-surface)"
+        popup-background-color:      "var(--ember-surface)"
+        app-header-background-color: "var(--ember-bg)"
+        # faint accent "sunrise" glow behind the cards
+        lovelace-background: "radial-gradient(125% 85% at 50% -15%, color-mix(in srgb, var(--ember-accent) 7%, var(--ember-bg)) 0%, var(--ember-bg) 55%)"
+        ha-card-border-color:        "var(--ember-border)"
+        divider-color:               "var(--ember-border)"
+        outline-color:               "var(--ember-border)"
+
+        primary-text-color:    "var(--ember-text)"
+        secondary-text-color:  "var(--ember-text-dim)"
+        text-primary-color:    "#0e0e10"
+        disabled-text-color:   "#5a5a60"
+        app-header-text-color: "var(--ember-text)"
+        app-header-selection-bar-color: "var(--ember-accent)"
+
+        sidebar-background-color: "var(--ember-bg)"
+        sidebar-icon-color:       "var(--ember-text-dim)"
+        sidebar-text-color:       "var(--ember-text-dim)"
+
+        switch-unchecked-button-color: "#6a6a70"
+        switch-unchecked-track-color:  "#3a3a40"
+        paper-slider-container-color:  "var(--ember-border)"
+
+        input-fill-color:          "var(--ember-surface-2)"
+        input-ink-color:           "var(--ember-text)"
+        input-label-ink-color:     "var(--ember-text-dim)"
+        input-idle-line-color:     "var(--ember-border)"
+        input-dropdown-icon-color: "var(--ember-text-dim)"
+        mdc-text-field-fill-color: "var(--ember-surface-2)"
+        mdc-text-field-ink-color:  "var(--ember-text)"
+        mdc-text-field-label-ink-color: "var(--ember-text-dim)"
+        mdc-select-fill-color:     "var(--ember-surface-2)"
+        mdc-select-ink-color:      "var(--ember-text)"
+        mdc-dialog-scrim-color:    "rgba(0, 0, 0, 0.7)"
+
+        state-icon-color:      "var(--ember-text-dim)"
+        paper-item-icon-color: "var(--ember-text-dim)"
+        label-badge-background-color: "var(--ember-surface-2)"
+        label-badge-text-color:       "var(--ember-text)"
+        scrollbar-thumb-color: "#33333a"
+        history-unavailable-color: "#3a3a40"
+        mdc-button-outline-color:  "var(--ember-border)"
+
+        codemirror-background: "var(--ember-bg)"
+        codemirror-property:   "var(--ember-accent)"
+        codemirror-string:     "#a5d6a7"
+        codemirror-keyword:    "var(--ember-accent-strong)"
+        codemirror-comment:    "#6a6a70"
+        codemirror-number:     "#90caf9"
+        codemirror-atom:       "#ce93d8"
+        codemirror-meta:       "var(--ember-text)"
+
+      # ==================================================================
+      light:
+        ember-bg:        "#f4f4f2"
+        ember-surface:   "#ffffff"
+        ember-surface-2: "#ececea"
+        ember-border:    "#dededa"
+        ember-text:      "#1c1c1e"
+        ember-text-dim:  "#6a6a70"
+
+        primary-background-color:    "var(--ember-bg)"
+        secondary-background-color:  "var(--ember-surface-2)"
+        card-background-color:       "var(--ember-surface)"
+        ha-card-background:          "var(--ember-surface)"
+        popup-background-color:      "var(--ember-surface)"
+        app-header-background-color: "var(--ember-surface)"
+        lovelace-background: "radial-gradient(125% 85% at 50% -15%, color-mix(in srgb, var(--ember-accent) 10%, var(--ember-bg)) 0%, var(--ember-bg) 55%)"
+        ha-card-border-color:        "var(--ember-border)"
+        divider-color:               "var(--ember-border)"
+        outline-color:               "var(--ember-border)"
+
+        primary-text-color:    "var(--ember-text)"
+        secondary-text-color:  "var(--ember-text-dim)"
+        text-primary-color:    "#1c1c1e"
+        disabled-text-color:   "#a0a0a5"
+        app-header-text-color: "var(--ember-text)"
+        app-header-selection-bar-color: "var(--ember-accent-strong)"
+
+        sidebar-background-color: "var(--ember-surface)"
+        sidebar-icon-color:       "var(--ember-text-dim)"
+        sidebar-text-color:       "var(--ember-text-dim)"
+
+        switch-unchecked-button-color: "#b0b0b5"
+        switch-unchecked-track-color:  "#d5d5d8"
+        paper-slider-container-color:  "var(--ember-border)"
+
+        input-fill-color:          "var(--ember-surface-2)"
+        input-ink-color:           "var(--ember-text)"
+        input-label-ink-color:     "var(--ember-text-dim)"
+        input-idle-line-color:     "var(--ember-border)"
+        input-dropdown-icon-color: "var(--ember-text-dim)"
+        mdc-text-field-fill-color: "var(--ember-surface-2)"
+        mdc-text-field-ink-color:  "var(--ember-text)"
+        mdc-text-field-label-ink-color: "var(--ember-text-dim)"
+        mdc-select-fill-color:     "var(--ember-surface-2)"
+        mdc-select-ink-color:      "var(--ember-text)"
+        mdc-dialog-scrim-color:    "rgba(0, 0, 0, 0.32)"
+
+        state-icon-color:      "var(--ember-text-dim)"
+        paper-item-icon-color: "var(--ember-text-dim)"
+        label-badge-background-color: "var(--ember-surface-2)"
+        label-badge-text-color:       "var(--ember-text)"
+        scrollbar-thumb-color: "#c8c8cc"
+        history-unavailable-color: "#dededa"
+        mdc-button-outline-color:  "var(--ember-border)"
+
+        codemirror-background: "var(--ember-surface)"
+        codemirror-property:   "var(--ember-accent-strong)"
+        codemirror-string:     "#4f8a4f"
+        codemirror-keyword:    "#c2410c"
+        codemirror-comment:    "#a0a0a5"
+        codemirror-number:     "#1d5a9c"
+        codemirror-atom:       "#8e44ad"
+        codemirror-meta:       "var(--ember-text)"
+
+# ===========================================================================
+# Accent variants — identical to "Ember" but with a different accent colour.
+# ===========================================================================
+Ember - Teal:
+  ember-accent:        "#4dd0e1"
+  ember-accent-strong: "#00acc1"
+  <<: *ember_base
+
+Ember - Blue:
+  ember-accent:        "#64b5f6"
+  ember-accent-strong: "#1e88e5"
+  <<: *ember_base
+
+Ember - Purple:
+  ember-accent:        "#b388ff"
+  ember-accent-strong: "#7c4dff"
+  <<: *ember_base
+
+Ember - Green:
+  ember-accent:        "#81c784"
+  ember-accent-strong: "#43a047"
+  <<: *ember_base
+
+Ember - Red:
+  ember-accent:        "#e57373"
+  ember-accent-strong: "#e53935"
+  <<: *ember_base

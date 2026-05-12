@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HA-Themes — preview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #2b2b2e; color: #ddd; padding: 28px 18px 60px;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1 { font-weight: 500; font-size: 22px; margin-bottom: 4px; }
+  .sub { color: #999; font-size: 13px; margin-bottom: 24px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 22px; }
+
+  /* ---- a single mock HA window ---- */
+  .demo {
+    /* defaults overridden per .demo[data-theme] below */
+    --bg:#0e0e10; --surface:#17171a; --surface2:#1f1f23; --border:#2a2a2f;
+    --text:#e8e8ea; --dim:#9a9aa0; --accent:#ffb74d; --accentStrong:#ff9800;
+    --radius:14px; --shadow:none; --cardborder:1px solid var(--border);
+    --on:#7ec97e;
+    width: 420px; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0,0,0,.45);
+    background: var(--bg); color: var(--text);
+  }
+  .label { font-size: 12px; color: #aaa; margin: 0 0 6px 2px; letter-spacing:.3px; }
+
+  /* === THEME PALETTES (mirrors the YAML files) === */
+  /* Ember — flat & minimal */
+  .demo[data-theme="ember-dark"]  { --bg:#0e0e10; --surface:#17171a; --surface2:#1f1f23; --border:#2a2a2f; --text:#e8e8ea; --dim:#9a9aa0; --accent:#ffb74d; --accentStrong:#ff9800; --radius:14px; --shadow:none; --on:#7ec97e; }
+  .demo[data-theme="ember-light"] { --bg:#f4f4f2; --surface:#ffffff; --surface2:#ececea; --border:#dededa; --text:#1c1c1e; --dim:#6a6a70; --accent:#ffb74d; --accentStrong:#ff9800; --radius:14px; --shadow:none; --on:#4f8a4f; }
+  /* Ember Glass — soft depth */
+  .demo[data-theme="glass-dark"]  { --bg:#121214; --surface:#1c1c20; --surface2:#26262b; --border:#34343a; --text:#ececee; --dim:#9c9ca2; --accent:#ffb74d; --accentStrong:#ff9800; --radius:18px; --shadow:0 2px 14px rgba(0,0,0,.45); --on:#7ec97e; }
+  .demo[data-theme="glass-light"] { --bg:#f6f5f3; --surface:#ffffff; --surface2:#efeeec; --border:#e2e1dd; --text:#1c1c1e; --dim:#6c6c72; --accent:#ffb74d; --accentStrong:#ff9800; --radius:18px; --shadow:0 2px 12px rgba(20,20,20,.08); --on:#4f8a4f; }
+  /* Midnight Amber — high contrast */
+  .demo[data-theme="midnight-dark"]  { --bg:#000000; --surface:#0d0d0d; --surface2:#181818; --border:#262626; --text:#ffffff; --dim:#9e9e9e; --accent:#ffab2e; --accentStrong:#ff9800; --radius:10px; --shadow:none; --on:#69f0ae; }
+  .demo[data-theme="midnight-light"] { --bg:#fafafa; --surface:#ffffff; --surface2:#f0f0f0; --border:#e0e0e0; --text:#161616; --dim:#5e5e5e; --accent:#ffab2e; --accentStrong:#ff9800; --radius:10px; --shadow:none; --on:#2e7d32; }
+
+  /* ---- header ---- */
+  .hdr { display:flex; align-items:center; gap:10px; padding:10px 14px; background:var(--bg); border-bottom:1px solid var(--border); }
+  .menu { width:18px; height:14px; position:relative; flex:0 0 auto; }
+  .menu i, .menu::before, .menu::after { content:""; position:absolute; left:0; right:0; height:2px; background:var(--dim); border-radius:2px; }
+  .menu::before { top:0; } .menu i { top:6px; } .menu::after { top:12px; }
+  .hdr .title { font-size:15px; font-weight:500; }
+  .tabs { display:flex; gap:0; margin-left:6px; }
+  .tab { font-size:13px; padding:8px 12px 9px; color:var(--dim); border-bottom:2px solid transparent; }
+  .tab.active { color:var(--accent); border-bottom-color:var(--accent); }
+  .hdr .spacer { flex:1; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--dim); }
+
+  /* ---- body ---- */
+  /* faint accent "sunrise" glow — mirrors the themes' lovelace-background */
+  .body { padding:14px; display:grid; grid-template-columns:1fr 1fr; gap:12px;
+    background: radial-gradient(125% 85% at 50% -15%, color-mix(in srgb, var(--accent) 11%, var(--bg)) 0%, var(--bg) 55%); }
+  .card { background:var(--surface); border:var(--cardborder, 1px solid var(--border)); border-radius:var(--radius); box-shadow:var(--shadow); padding:12px 13px; }
+  .card.wide { grid-column:1 / -1; }
+  .card .cname { font-size:13px; font-weight:500; }
+  .card .cstate { font-size:12px; color:var(--dim); margin-top:1px; }
+
+  .tile { display:flex; align-items:flex-start; gap:10px; }
+  .icn { width:34px; height:34px; border-radius:50%; flex:0 0 auto; display:flex; align-items:center; justify-content:center; font-size:17px; background:var(--surface2); color:var(--dim); }
+  .icn.on { background:color-mix(in srgb, var(--accent) 22%, transparent); color:var(--accent); }
+  .icn.green { background:color-mix(in srgb, var(--on) 22%, transparent); color:var(--on); }
+
+  /* sliders / toggles */
+  .slider { margin-top:10px; height:4px; border-radius:3px; background:var(--border); position:relative; }
+  .slider::after { content:""; position:absolute; left:0; top:0; bottom:0; width:62%; background:var(--accent); border-radius:3px; }
+  .knob { position:absolute; top:50%; left:62%; transform:translate(-50%,-50%); width:12px; height:12px; border-radius:50%; background:var(--accent); }
+  .row { display:flex; align-items:center; justify-content:space-between; padding:6px 0; font-size:13px; }
+  .row + .row { border-top:1px solid var(--border); }
+  .sw { width:34px; height:18px; border-radius:10px; background:#3a3a40; position:relative; flex:0 0 auto; }
+  .demo[data-theme$="-light"] .sw { background:var(--border); }
+  .sw::after { content:""; position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:#888; transition:.2s; }
+  .sw.on { background:color-mix(in srgb, var(--accentStrong) 55%, transparent); }
+  .sw.on::after { left:18px; background:var(--accent); }
+
+  /* mini graph */
+  .graph { margin-top:8px; height:46px; width:100%; display:block; }
+  .btnrow { display:flex; gap:8px; margin-top:4px; }
+  .btn { font-size:12px; padding:6px 12px; border-radius:8px; background:transparent; border:1px solid var(--border); color:var(--text); }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#111; font-weight:500; }
+  .badge { font-size:11px; background:var(--surface2); color:var(--text); border-radius:10px; padding:2px 8px; }
+
+  @media (max-width:480px){ .demo{width:100%;} }
+</style>
+</head>
+<body>
+  <h1>HA-Themes — visual preview</h1>
+  <div class="sub">Mockups of a Home Assistant dashboard for each theme (palette mirrors the YAML files). Open this file in a browser.</div>
+  <div id="swatches" style="display:flex;gap:8px;align-items:center;margin-bottom:20px;flex-wrap:wrap;font-size:13px;color:#aaa">
+    Accent variant:
+  </div>
+  <div class="grid" id="grid"></div>
+
+<script>
+// accent presets matching the "<theme> - <colour>" variants in the YAML
+const accents = {
+  "Amber (default)": ["#ffb74d","#ff9800"],
+  "Teal":   ["#4dd0e1","#00acc1"],
+  "Blue":   ["#64b5f6","#1e88e5"],
+  "Purple": ["#b388ff","#7c4dff"],
+  "Green":  ["#81c784","#43a047"],
+  "Red":    ["#e57373","#e53935"],
+};
+const themes = [
+  ["Ember — dark",            "ember-dark"],
+  ["Ember — light",           "ember-light"],
+  ["Ember Glass — dark",      "glass-dark"],
+  ["Ember Glass — light",     "glass-light"],
+  ["Midnight Amber — dark",   "midnight-dark"],
+  ["Midnight Amber — light",  "midnight-light"],
+];
+
+function spark(){
+  // simple smooth-ish polyline
+  const pts = [4,9,7,14,11,22,18,16,24,30,21,12,17,9].map((v,i)=>{
+    const x = i/13*100, y = 46 - (v/30*40) - 3;
+    return x.toFixed(1)+","+y.toFixed(1);
+  }).join(" ");
+  return `<svg class="graph" viewBox="0 0 100 46" preserveAspectRatio="none">
+    <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <polyline points="0,46 ${pts} 100,46" fill="color-mix(in srgb, var(--accent) 14%, transparent)" stroke="none"/>
+  </svg>`;
+}
+
+function card(name, value){
+  return `<div class="demo" data-theme="${value}">
+    <div class="label">${name}</div>
+    <div class="hdr">
+      <div class="menu"><i></i></div>
+      <div class="title">Home</div>
+      <div class="tabs">
+        <div class="tab active">Overview</div>
+        <div class="tab">Rooms</div>
+        <div class="tab">Energy</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="dot"></div>
+    </div>
+    <div class="body">
+      <div class="card">
+        <div class="tile">
+          <div class="icn on">💡</div>
+          <div><div class="cname">Living room</div><div class="cstate">On · 62%</div></div>
+        </div>
+        <div class="slider"><div class="knob"></div></div>
+      </div>
+      <div class="card">
+        <div class="tile">
+          <div class="icn on">🔥</div>
+          <div><div class="cname">Thermostat</div><div class="cstate">Heating · 21.5°</div></div>
+        </div>
+        <div class="slider"><div class="knob"></div></div>
+      </div>
+      <div class="card">
+        <div class="row"><span>Kitchen</span><span class="sw on"></span></div>
+        <div class="row"><span>Bedroom lamp</span><span class="sw"></span></div>
+        <div class="row"><span>Porch</span><span class="sw on"></span></div>
+      </div>
+      <div class="card">
+        <div class="tile">
+          <div class="icn green">📡</div>
+          <div><div class="cname">Front door</div><div class="cstate">Closed · 2 min ago</div></div>
+        </div>
+        <div style="margin-top:8px"><span class="badge">Battery 87%</span></div>
+      </div>
+      <div class="card wide">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <div class="cname">Power usage</div><div class="cstate">1.42 kW</div>
+        </div>
+        ${spark()}
+        <div class="btnrow">
+          <button class="btn primary">Run scene</button>
+          <button class="btn">Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+document.getElementById("grid").innerHTML = themes.map(t=>card(t[0],t[1])).join("");
+
+// build accent swatch buttons
+const sw = document.getElementById("swatches");
+Object.entries(accents).forEach(([name,[a,s]])=>{
+  const b = document.createElement("button");
+  b.title = name;
+  b.style.cssText = `width:22px;height:22px;border-radius:50%;border:2px solid #555;cursor:pointer;background:${a};`;
+  b.onclick = ()=> document.querySelectorAll(".demo").forEach(d=>{
+    d.style.setProperty("--accent", a);
+    d.style.setProperty("--accentStrong", s);
+  });
+  sw.appendChild(b);
+});
+const lbl = document.createElement("span");
+lbl.style.cssText = "color:#777;margin-left:4px";
+lbl.textContent = "(preview only — in HA you'd pick e.g. “Ember - Teal”)";
+sw.appendChild(lbl);
+</script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+# Ember live customizer — adjust the theme colours from the HA UI at runtime.
+#
+# How it works: a set of input_text helpers hold colour values. An automation
+# pushes them to the browser via browser_mod.javascript, which injects a
+# <style id="ember-live"> with `:root { --ember-* : … !important }`. Because the
+# Ember themes map every HA colour onto these `--ember-*` variables, changing a
+# helper re-tints the whole UI live — on top of whichever Ember theme is selected.
+#
+# Requirements:
+#   • browser_mod (HACS → Frontend → "browser mod")
+#   • packages enabled — see extras/live-customizer/README.md
+#   • an Ember / Ember Glass / Midnight Amber theme selected in your profile
+#
+# Caveats: applies per browser session (re-applied on HA start and on change);
+#   only the `--ember-*` vars are overridden — hardcoded bits (code editor
+#   colours, error/success colours) keep the theme's values.
+
+input_text:
+  ember_accent:
+    name: Accent
+    icon: mdi:palette
+    initial: "#ffb74d"
+    min: 4
+    max: 32
+  ember_accent_strong:
+    name: Accent (strong)
+    icon: mdi:palette-outline
+    initial: "#ff9800"
+    min: 4
+    max: 32
+  ember_bg:
+    name: Background
+    icon: mdi:square-rounded
+    initial: "#0e0e10"
+    min: 4
+    max: 32
+  ember_surface:
+    name: Card surface
+    icon: mdi:card-outline
+    initial: "#17171a"
+    min: 4
+    max: 32
+  ember_surface_2:
+    name: Raised surface
+    icon: mdi:card-multiple-outline
+    initial: "#1f1f23"
+    min: 4
+    max: 32
+  ember_text:
+    name: Text
+    icon: mdi:format-color-text
+    initial: "#e8e8ea"
+    min: 4
+    max: 32
+  ember_text_dim:
+    name: Secondary text
+    icon: mdi:format-color-text
+    initial: "#9a9aa0"
+    min: 4
+    max: 32
+  ember_background:
+    name: Background (CSS value)
+    icon: mdi:image-area
+    # any CSS background value, e.g.:
+    #   #101014
+    #   linear-gradient(160deg, #14131a, #0c0c0e)
+    #   center / cover no-repeat fixed url('/local/backgrounds/ember.jpg')
+    # the literal word "theme" means: don't override — keep the selected theme's
+    # background (the built-in gradient).
+    initial: "theme"
+    min: 0
+    max: 255
+
+input_select:
+  ember_accent_preset:
+    name: Accent preset
+    icon: mdi:palette-swatch
+    options:
+      - Amber
+      - Teal
+      - Blue
+      - Purple
+      - Green
+      - Red
+      - (custom)
+    initial: Amber
+  ember_background_preset:
+    name: Background preset
+    icon: mdi:wallpaper
+    options:
+      - Theme default
+      - Sunrise gradient
+      - Deep gradient
+      - Photo (/local/backgrounds/ember.jpg)
+      - (custom)
+    initial: Theme default
+
+input_button:
+  ember_reset_dark:
+    name: Reset to Ember dark
+    icon: mdi:backup-restore
+  ember_reset_light:
+    name: Reset to Ember light
+    icon: mdi:white-balance-sunny
+
+script:
+  ember_push_theme:
+    alias: "Ember: push colours to browser"
+    mode: restart
+    sequence:
+      - service: browser_mod.javascript
+        data:
+          code: >
+            let s = document.getElementById('ember-live');
+            if (!s) { s = document.createElement('style'); s.id = 'ember-live'; document.head.appendChild(s); }
+            s.textContent = ':root {' +
+              '--ember-accent: {{ states("input_text.ember_accent") }} !important;' +
+              '--ember-accent-strong: {{ states("input_text.ember_accent_strong") }} !important;' +
+              '--ember-bg: {{ states("input_text.ember_bg") }} !important;' +
+              '--ember-surface: {{ states("input_text.ember_surface") }} !important;' +
+              '--ember-surface-2: {{ states("input_text.ember_surface_2") }} !important;' +
+              '--ember-text: {{ states("input_text.ember_text") }} !important;' +
+              '--ember-text-dim: {{ states("input_text.ember_text_dim") }} !important;' +
+              {% set bg = states("input_text.ember_background") | trim %}
+              {% if bg not in ["", "theme", "unknown"] %}'--lovelace-background: {{ bg }} !important;' +{% endif %}
+            '}';
+
+  ember_set_accent:
+    alias: "Ember: set accent pair"
+    fields:
+      accent: { description: "Light accent hex" }
+      strong: { description: "Strong accent hex" }
+    sequence:
+      - service: input_text.set_value
+        target: { entity_id: input_text.ember_accent }
+        data: { value: "{{ accent }}" }
+      - service: input_text.set_value
+        target: { entity_id: input_text.ember_accent_strong }
+        data: { value: "{{ strong }}" }
+
+automation:
+  - alias: "Ember: apply colours on change / startup"
+    id: ember_apply_colours
+    trigger:
+      - platform: state
+        entity_id:
+          - input_text.ember_accent
+          - input_text.ember_accent_strong
+          - input_text.ember_bg
+          - input_text.ember_surface
+          - input_text.ember_surface_2
+          - input_text.ember_text
+          - input_text.ember_text_dim
+          - input_text.ember_background
+      - platform: homeassistant
+        event: start
+    action:
+      - service: script.ember_push_theme
+
+  - alias: "Ember: accent preset selected"
+    id: ember_accent_preset
+    trigger:
+      - platform: state
+        entity_id: input_select.ember_accent_preset
+    condition: "{{ trigger.to_state.state != '(custom)' }}"
+    action:
+      - choose:
+          - conditions: "{{ trigger.to_state.state == 'Amber' }}"
+            sequence:
+              - service: script.ember_set_accent
+                data: { accent: "#ffb74d", strong: "#ff9800" }
+          - conditions: "{{ trigger.to_state.state == 'Teal' }}"
+            sequence:
+              - service: script.ember_set_accent
+                data: { accent: "#4dd0e1", strong: "#00acc1" }
+          - conditions: "{{ trigger.to_state.state == 'Blue' }}"
+            sequence:
+              - service: script.ember_set_accent
+                data: { accent: "#64b5f6", strong: "#1e88e5" }
+          - conditions: "{{ trigger.to_state.state == 'Purple' }}"
+            sequence:
+              - service: script.ember_set_accent
+                data: { accent: "#b388ff", strong: "#7c4dff" }
+          - conditions: "{{ trigger.to_state.state == 'Green' }}"
+            sequence:
+              - service: script.ember_set_accent
+                data: { accent: "#81c784", strong: "#43a047" }
+          - conditions: "{{ trigger.to_state.state == 'Red' }}"
+            sequence:
+              - service: script.ember_set_accent
+                data: { accent: "#e57373", strong: "#e53935" }
+
+  - alias: "Ember: background preset selected"
+    id: ember_background_preset
+    trigger:
+      - platform: state
+        entity_id: input_select.ember_background_preset
+    condition: "{{ trigger.to_state.state != '(custom)' }}"
+    action:
+      - variables:
+          v: "{{ trigger.to_state.state }}"
+          presets:
+            "Theme default": "theme"
+            "Sunrise gradient": "radial-gradient(125% 85% at 50% -15%, color-mix(in srgb, var(--ember-accent) 12%, var(--ember-bg)) 0%, var(--ember-bg) 55%)"
+            "Deep gradient": "linear-gradient(160deg, color-mix(in srgb, var(--ember-accent) 9%, var(--ember-bg)) 0%, var(--ember-bg) 45%, color-mix(in srgb, #000000 60%, var(--ember-bg)) 100%)"
+            "Photo (/local/backgrounds/ember.jpg)": "center / cover no-repeat fixed url('/local/backgrounds/ember.jpg')"
+      - service: input_text.set_value
+        target: { entity_id: input_text.ember_background }
+        data:
+          value: "{{ presets.get(v, 'theme') }}"
+
+  - alias: "Ember: reset to dark palette"
+    id: ember_reset_dark
+    trigger:
+      - platform: state
+        entity_id: input_button.ember_reset_dark
+    action:
+      - service: input_text.set_value
+        target: { entity_id: input_text.ember_bg }
+        data: { value: "#0e0e10" }
+      - service: input_text.set_value
+        target: { entity_id: input_text.ember_surface }
+        data: { value: "#17171a" }
+      - service: input_text.set_value
+        target: { entity_id: input_text.ember_surface_2 }
+        data: { value: "#1f1f23" }
+      - service: input_text.set_value
+        target: { entity_id: input_text.ember_text }
+        data: { value: "#e8e8ea" }
+      - service: input_text.set_value
+        target: { entity_id: input_text.ember_text_dim }
+        data: { value: "#9a9aa0" }
+
+  - alias: "Ember: reset to light palette"
+    id: ember_reset_light
+    trigger:
+      - platform: state
+        entity_id: input_button.ember_reset_light
+    action:
+      - service: input_text.set_value
+        target: { entity_id: input_text.ember_bg }
+        data: { value: "#f4f4f2" }
+      - service: input_text.set_value
+        target: { entity_id: input_text.ember_surface }
+        data: { value: "#ffffff" }
+      - service: input_text.set_value
+        target: { entity_id: input_text.ember_surface_2 }
+        data: { value: "#ececea" }
+      - service: input_text.set_value
+        target: { entity_id: input_text.ember_text }
+        data: { value: "#1c1c1e" }
+      - service: input_text.set_value
+        target: { entity_id: input_text.ember_text_dim }
+        data: { value: "#6a6a70" }

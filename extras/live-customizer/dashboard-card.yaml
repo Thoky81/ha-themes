@@ -1,0 +1,48 @@
+# Example Lovelace card for the live customizer.
+# Add it to any dashboard (Edit dashboard → Add card → Manual / "Show code editor"
+# and paste this). Plain entities card — works with no extra frontend cards.
+#
+# Optional upgrade: install "lovelace-color-picker" (HACS) and swap the text
+# rows for `type: custom:color-picker` rows for a real colour wheel.
+
+type: vertical-stack
+cards:
+  - type: markdown
+    content: >
+      ## 🎨 Ember theme
+      Pick a preset or set colours by hand — changes apply live (this browser).
+  - type: entities
+    show_header_toggle: false
+    entities:
+      - entity: input_select.ember_accent_preset
+      - type: section
+        label: Accent
+      - entity: input_text.ember_accent
+        name: Accent
+      - entity: input_text.ember_accent_strong
+        name: Accent (strong)
+      - type: section
+        label: Surfaces & text
+      - entity: input_text.ember_bg
+        name: Base background
+      - entity: input_text.ember_surface
+        name: Card surface
+      - entity: input_text.ember_surface_2
+        name: Raised surface
+      - entity: input_text.ember_text
+        name: Text
+      - entity: input_text.ember_text_dim
+        name: Secondary text
+      - type: section
+        label: Wallpaper / background
+      - entity: input_select.ember_background_preset
+        name: Background
+      - entity: input_text.ember_background
+        name: Background (CSS, or "theme")
+      - type: section
+      - entity: input_button.ember_reset_dark
+      - entity: input_button.ember_reset_light
+  - type: entity
+    entity: script.ember_push_theme
+    name: Re-apply now
+    icon: mdi:refresh
