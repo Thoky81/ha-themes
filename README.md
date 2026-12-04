@@ -10,6 +10,7 @@ backgrounds, and an optional in-UI colour customizer.
 [![validate][validate-badge]][validate-url]
 [![release][release-badge]][release-url]
 [![license][license-badge]](LICENSE)
+[![Buy me a beer](https://img.shields.io/badge/Buy%20me%20a%20beer-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/T6Y62BTXSZ)
 
 <img src="docs/hero.svg" alt="Ember theme preview" width="900">
 
@@ -127,6 +128,12 @@ hacs.json
 Issues and PRs welcome — colour tweaks, new accent variants, additional styles.
 Keep the `--ember-*` variable structure and the `dark`/`light` mode split so
 things stay consistent.
+
+
+## Support
+If this saves you time or you just like it, you can buy me a beer 🍺 Thank you!
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/T6Y62BTXSZ)
 
 ## License
 
