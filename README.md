@@ -13,6 +13,8 @@ backgrounds, and an optional in-UI colour customizer.
 
 <img src="docs/hero.svg" alt="Ember theme preview" width="900">
 
+**[▶ Try the live preview](https://thoky81.github.io/ha-themes/preview/)**: every style in light and dark, with the accent colours, in your browser.
+
 </div>
 
 ---
@@ -43,7 +45,7 @@ Each has `dark` and `light` variants — leave your profile's theme mode on
 ## Preview
 
 - **Quick look:** [`docs/hero.svg`](docs/hero.svg) (above).
-- **Interactive:** open [`preview/index.html`](preview/index.html) in a browser —
+- **Interactive:** the [live preview](https://thoky81.github.io/ha-themes/preview/) (or open [`preview/index.html`](preview/index.html) locally) —
   a mock dashboard for all three styles in light and dark, with an accent-colour
   switcher.
 
