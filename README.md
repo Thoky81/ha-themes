@@ -52,21 +52,17 @@ Each has `dark` and `light` variants — leave your profile's theme mode on
 
 ## Installation
 
-### HACS (custom repository)
+### HACS / Marketplace
 
-This theme isn't in the default HACS store yet — add it as a custom repository:
-
-1. **HACS → ⋮ (top-right) → Custom repositories**
-2. Repository: `https://github.com/Thoky81/ha-themes` · Type: **Theme** → **Add**
-3. Open the new **Ember** entry in HACS → **Download**
-4. Make sure your `configuration.yaml` loads the themes folder:
+1. Open HACS (or **Settings → Marketplace** on Home Assistant 2026.11 and later), search for **Ember** → **Download**
+2. Make sure your `configuration.yaml` loads the themes folder:
    ```yaml
    frontend:
      themes: !include_dir_merge_named themes
    ```
-5. Reload themes — **Developer Tools → Actions**, run `frontend.reload_themes`
+3. Reload themes — **Developer Tools → Actions**, run `frontend.reload_themes`
    (or simply **restart Home Assistant**)
-6. **Profile → Theme** → pick any Ember theme
+4. **Profile → Theme** → pick any Ember theme
 
 ### Manual
 
@@ -145,7 +141,7 @@ If this saves you time or you just like it, you can buy me a beer 🍺 Thank you
 
 [MIT](LICENSE) © Thoky81
 
-[hacs-badge]: https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=flat-square
+[hacs-badge]: https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=flat-square
 [hacs-url]: https://hacs.xyz/
 [validate-badge]: https://img.shields.io/github/actions/workflow/status/Thoky81/ha-themes/validate.yml?branch=main&label=validate&style=flat-square
 [validate-url]: https://github.com/Thoky81/ha-themes/actions/workflows/validate.yml
