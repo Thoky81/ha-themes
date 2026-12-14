@@ -123,7 +123,7 @@ hacs.json
   (supported by the Chromium-based HA frontend and current browsers).
 - All themes live in one file, `themes/ember.yaml`, because the Marketplace /
   HACS installs a single theme file per repository.
-- Upgrading from 1.0.0 with a manual install: delete the old `ember-glass.yaml`,
+- Upgrading from 1.1.0 or older with a manual install: delete the old `ember-glass.yaml`,
   `ember-midnight.yaml` and `ember-photo.yaml` from your themes folder, otherwise
   the same theme names are defined twice. Theme names are unchanged.
 - `extras/` is **not** copied by HACS (it ships only `themes/`) — copy the
