@@ -47,7 +47,7 @@ The card also exposes `input_select.ember_background_preset` and
 - **Photo (/local/backgrounds/ember.jpg)** — put an image at
   `<config>/www/backgrounds/ember.jpg` (served at `/local/backgrounds/ember.jpg`).
   Tip: pair with the **Ember Photo** theme for translucent/blurred cards over the
-  image — see [`themes/ember-photo.yaml`](../../themes/ember-photo.yaml).
+  image — see the Ember Photo section of [`themes/ember.yaml`](../../themes/ember.yaml).
 - **(custom)** — type any CSS `background` value into `input_text.ember_background`,
   e.g. `linear-gradient(160deg,#14131a,#0c0c0e)` or
   `center / cover no-repeat fixed url('/local/my-wall.jpg')`.

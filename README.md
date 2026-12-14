@@ -70,7 +70,7 @@ This theme isn't in the default HACS store yet — add it as a custom repository
 
 ### Manual
 
-Copy the file(s) you want from [`themes/`](themes/) into `<config>/themes/`,
+Copy [`themes/ember.yaml`](themes/ember.yaml) (it holds every theme) into `<config>/themes/`,
 add the `frontend:` block above, reload themes, and select the theme in your
 profile.
 
@@ -82,7 +82,7 @@ profile.
   `<config>/www/backgrounds/ember.jpg` (served as `/local/backgrounds/ember.jpg`)
   and pick the theme; cards become translucent — and frosted, if you have
   [card-mod] — so the photo shows through. Edit the path / transparency at the
-  top of [`themes/ember-photo.yaml`](themes/ember-photo.yaml).
+  start of the Ember Photo section in [`themes/ember.yaml`](themes/ember.yaml).
 - To set your own background in any theme, add e.g.
   `lovelace-background: "center / cover no-repeat fixed url('/local/wall.jpg')"`.
 - Or change it live from the UI — see the customizer below.
@@ -92,7 +92,7 @@ profile.
 | Level | What you do | Needs |
 |---|---|---|
 | **Switch variant** | Pick `Ember - Teal`, `Midnight - Blue`, … in your profile | nothing |
-| **Edit a few lines** | Change `ember-accent` / `ember-accent-strong` (re-tint) or `ember-bg` / `ember-surface` (contrast) at the top of any theme file, reload themes | nothing |
+| **Edit a few lines** | Change `ember-accent` / `ember-accent-strong` (re-tint) or `ember-bg` / `ember-surface` (contrast) at the top of any theme, reload themes | nothing |
 | **Live, from the UI** | Use the package in [`extras/live-customizer/`](extras/live-customizer/) — colour-picker helpers + a dashboard card that re-tint the whole UI on the fly | [browser_mod] |
 | **Per-card CSS** | Use theme-scoped [card-mod] styles (every theme sets `card-mod-theme`) | [card-mod] |
 
@@ -100,10 +100,11 @@ profile.
 
 ```
 themes/
-  ember.yaml                           # Ember            + 5 accent variants
-  ember-glass.yaml                     # Ember Glass      + 5 accent variants
-  ember-midnight.yaml                  # Midnight Amber   + 5 accent variants
-  ember-photo.yaml                     # Ember Photo + Ember Photo Light (wallpaper)
+  ember.yaml                           # every theme in one file:
+                                       #   Ember          + 5 accent variants
+                                       #   Ember Glass    + 5 accent variants
+                                       #   Midnight Amber + 5 accent variants
+                                       #   Ember Photo + Ember Photo Light (wallpaper)
 extras/
   live-customizer/                     # optional in-UI colour customizer
     packages/ember_live_theme.yaml
@@ -116,12 +117,15 @@ hacs.json
 
 ## Notes
 
-- Theme files use YAML anchors / merge keys (`<<: *anchor`) so the accent
+- The theme file uses YAML anchors / merge keys (`<<: *anchor`) so the accent
   variants share one block — HA's YAML loader supports this.
 - `graph-fill-color` and the background gradients use CSS `color-mix()`
   (supported by the Chromium-based HA frontend and current browsers).
-- The Marketplace / HACS installs everything in `themes/` into one folder,
-  `<config>/themes/ember/`.
+- All themes live in one file, `themes/ember.yaml`, because the Marketplace /
+  HACS installs a single theme file per repository.
+- Upgrading from 1.0.0 with a manual install: delete the old `ember-glass.yaml`,
+  `ember-midnight.yaml` and `ember-photo.yaml` from your themes folder, otherwise
+  the same theme names are defined twice. Theme names are unchanged.
 - `extras/` is **not** copied by HACS (it ships only `themes/`) — copy the
   live-customizer package manually; see its [README](extras/live-customizer/README.md).
 
